@@ -31,7 +31,7 @@ def prepare(ctx):
     if not os.environ.get("QUADRO_NO_LLM"):
         try:
             from llm import ask_json          # longo/llm.py (Gemini free tier)
-            ask = lambda system, user: ask_json(system, user, temperature=0.6)
+            ask = lambda system, user: ask_json(system, user, temperature=0.6, allow_list=True)
         except Exception:
             ask = None
     ctx["quadro_plan"] = direct(beats, script.get("characters"), ask, log=ctx.get("log"))

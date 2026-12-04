@@ -659,7 +659,7 @@ Title: {seo['title']}\nThumbnail text: {seo['thumb_text']}\nFull narration:\n{te
 Measured facts (do not re-estimate them): the finished video runs {dur / 60:.1f} minutes, the narration has {len(text.split())} words, the video has {len(files)} stills.
 The image is a contact sheet with a SAMPLE of 12 of those stills (in order). They are simple stick-figure illustrations on
 purpose; short on-screen labels come from the script (key terms, book names, figures) and need not be spoken word for word.
-Check: (1) the story is coherent, complete and worth 8+ minutes, no filler or repetition; (2) every number adds up;
+{'THIS IS A SHORT INTERNAL TEST CUT (2 chapters, about 4 minutes, never published): judge only quality, not length or completeness of the arc. ' if teste else ''}Check: (1) the story is coherent, complete and worth {'its length' if teste else '8+ minutes'}, no filler or repetition; (2) every number adds up;
 (3) advertiser-friendly: no promises of returns, no get-rich-quick, no specific investment advice, no real people;
 (4) the title and thumbnail text are truthful to the content; (5) the stills are clean, well drawn, on topic, varied,
 with no broken anatomy, garbled text or ugly artifacts.

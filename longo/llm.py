@@ -141,15 +141,22 @@ def parse_json(text: str):
         raise
 
 
-def ask_json(system: str, user: str, images: list[str] | None = None, temperature: float = 0.8):
+def ask_json(system: str, user: str, images: list[str] | None = None, temperature: float = 0.8, allow_list: bool = False):
     last = None
     for _ in range(2):
         txt = ask(system, user, images, json_mode=True, temperature=temperature)
         try:
-            return parse_json(txt)
+            res = parse_json(txt)
         except (json.JSONDecodeError, ValueError) as e:
             last = e
             user += "\n\nYour previous answer was not valid JSON. Answer with ONLY the JSON."
+            continue
+        if not allow_list and isinstance(res, list) and len(res) == 1 and isinstance(res[0], dict):
+            res = res[0]                      # the model sometimes wraps the object in a list
+        if isinstance(res, dict) or (allow_list and isinstance(res, list)):
+            return res
+        last = ValueError(f"expected a JSON object, got {type(res).__name__}")
+        user += "\n\nYour previous answer was a JSON list. Answer with ONE JSON object, exactly as asked."
     raise LLMError(f"invalid JSON: {last}")
 
 
