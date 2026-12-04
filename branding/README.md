@@ -1,6 +1,6 @@
 # Branding — Hypothetical Hours
-- Nome: **Hypothetical Hours**. Handle sugerido no YouTube: @HypotheticalHours (reservas: @HypotheticalHoursHQ, @TheHypotheticalHours). TikTok: @hypotheticalhours.
-  Disponibilidade dos @ não pôde ser conferida da nuvem; busca na web em 2026-12-01 não achou canal com esse nome.
+- Nome: **Hypothetical Hours**. Canal no YouTube (criado em 2026-12-04): @HypotheticalHoursHQ, ID UCQDVGkPckkLnxjvqaupL-3Q. TikTok: @hypotheticalhours.
+  Repositório: github.com/victorarcoslab/hypothetical-studio (público).
 - Conceito: ciência do "e se...?": uma pergunta impossível sobre espaço, Terra ou física, respondida em escada de consequências (molde What If + Shorts de uma pergunta só).
 - perfil-oficial.png: 1000x1000, seguro para recorte circular. banner-youtube.png: 2560x1440, texto na área segura.
 - Paleta: fundo #1A0F3A, contorno #06081A, destaque #6EC8FF, corpo #FFA84C, enfeite #B48CFF. Fontes e estilo: criador-de-videos/quadro/estilos.py.
