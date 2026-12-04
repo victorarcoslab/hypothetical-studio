@@ -13,7 +13,7 @@ SCRIPTS_PER_DAY = 5
 # ---------- Duração ----------
 # Regra do the owner: entre 60 e 90 segundos, NUNCA menos de 60.
 MIN_SEC = 60
-MAX_SEC = 90
+MAX_SEC = 70   # 2026-12-04: mesma regra de retenção da Cashflow (62-70 s foi o melhor)
 # Velocidade de narração em palavras por segundo. PALPITE: narração "Shorts"
 # rápida e enérgica fica em ~2.6-2.9 palavras/s. Usamos 2.8 para estimar e
 # exigimos uma margem acima de 60 s, para que uma voz mais rápida não fique curta.
@@ -29,9 +29,9 @@ SAFETY_MIN_SEC = 64          # PALPITE: margem de segurança de 4 s
 # A voz pode mudar (Kokoro am_michael a partir de 2026-12-01 fala ~2.93 palavras/s).
 # Para o mínimo usamos a voz MAIS RÁPIDA conhecida, para nunca ficar abaixo de 60 s.
 FASTEST_KNOWN_WPS = 2.93
-WORDS_MIN = int(SAFETY_MIN_SEC * max(WORDS_PER_SEC, FASTEST_KNOWN_WPS))
-WORDS_MAX = int(MAX_SEC * WORDS_PER_SEC) - 20     # 231 palavras (deixa ~7 s para pausas)
-WORDS_TARGET = (WORDS_MIN + 5, WORDS_MAX - 10)  # faixa ideal pedida ao modelo
+WORDS_MIN = 162              # 162-190 palavras = 62-70 s na voz Kokoro (2,65 palavras/s medidas)
+WORDS_MAX = 190
+WORDS_TARGET = (172, 184)  # faixa ideal pedida ao modelo
 
 # ---------- Anti-repetição ----------
 BASE_DIR = Path(__file__).resolve().parent
