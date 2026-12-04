@@ -1,7 +1,7 @@
 {
- "ativo": false,
- "publicar": false,
- "motor": "traco",
+ "ativo": true,
+ "publicar": true,
+ "motor": "quadro",
  "motores_aprovados": [
   "quadro"
  ],

@@ -1,5 +1,5 @@
 {
- "ativo": false,
- "publicar": false,
+ "ativo": true,
+ "publicar": true,
  "nota": "Hypothetical Hours. ativo=false: rodadas agendadas não fazem nada. publicar=false: nada é postado (ensaio). Ligar só depois de: canal autorizado no YouTube, TikTok no Zernio e segredo ENV_FILES colado no repositório."
 }
