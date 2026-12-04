@@ -25,7 +25,12 @@ def _s(v, n=80):
         v = " ".join(str(x) for x in v)
     if isinstance(v, dict):
         v = v.get("text") or v.get("name") or ""
-    return str(v).strip()[:n]
+    v = " ".join(str(v).split())
+    if len(v) <= n:
+        return v
+    head = v[:n + 1]
+    cut = head.rsplit(" ", 1)[0].rstrip(" ,;:-") if " " in head else ""   # never cut a word in half ("Concentr")
+    return cut if len(cut) >= n * 0.5 else v[:n]
 
 
 def _num(v):
@@ -219,7 +224,7 @@ def k_compare(c, b, box, st, W, H, r):
             top += s + h * 0.03
         block(c, _caps(st, _s(d.get("name"), 40)), cx + cw * 0.06, top, cw * 0.88, h * 0.16, st["cond"],
               min(W, H) * 0.055, st["ink"], "center", 1.0, 2)
-        v = _s(d.get("value"), 20)
+        v = _s(d.get("value"), 30)
         if v:
             block(c, v, cx + cw * 0.05, top + h * 0.18, cw * 0.9, h * 0.3, st["display"], min(W, H) * 0.08,
                   st["accent"] if hl else st["mute"], "center", 1.0, 2, valign="middle")
