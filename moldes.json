@@ -1,0 +1,65 @@
+{
+ "schema": 1,
+ "updated": "2026-12-02",
+ "how_to_use": "Each daily batch of 5 Shorts: 2 scripts in mold A, 2 in mold B, 1 control (current format, mold=\"control\"). Record the mold id in the script JSON (field \"mold\") so the Performance Analyst can compare. Keep the story original: copy the MOLD (structure), never the video. All office rules still apply (English, 60-90 s, payoff at the very end, no spoken CTA, truthful, fictional people).",
+ "common": {
+  "opening": "First spoken sentence IS the title question/claim, word for word. No setup before it.",
+  "first_frame": "Close-up of the protagonist's face with a strong expression; the question as on-screen text. No wide establishing shot first.",
+  "escalation": "Visible time or stakes jumps (Day 1 / Month 1 / Year 1, or price 1 -> 2 -> 3). Each jump gets its own label.",
+  "ending": "A twist or reversal in the last line. Last illustration carries a one-word comment prompt as a LABEL only (e.g. 'RIDGES OR SMOOTH?'), never spoken.",
+  "viewer_life": "Topic must be something the viewer owns, pays, earns or lives: coins, price tags, rent, paycheck, boss, family, their city/state/job. No billionaires, no distant case studies.",
+  "pacing": "Framing changes every 1.5-2 s in the first 10 s and every 2.5-3 s after, using 2-3 crops of the same still (full scene, face, object/number). Long video: every 3-4 s."
+ },
+ "channels": {
+  "hypothetical-hours": [
+   {
+    "id": "one_question",
+    "slot": "A",
+    "pattern": "One irresistible question answered in under 75 seconds with one surprising number.",
+    "title_examples": [
+     "What If the Moon Disappeared Tonight?",
+     "How Many Earths Fit Inside Jupiter?"
+    ],
+    "evidence": [
+     "animated curiosity Shorts (one question per video), outlierkit 2026"
+    ]
+   },
+   {
+    "id": "time_ladder",
+    "slot": "B",
+    "pattern": "What happens after 1 second, 1 hour, 1 year, 1 million years.",
+    "title_examples": [
+     "What Happens If Earth Stops Spinning: Second by Second"
+    ],
+    "evidence": [
+     "What If long-form structure"
+    ]
+   },
+   {
+    "id": "to_scale",
+    "slot": "queue",
+    "pattern": "How big is X, really? Shown to scale against things the viewer knows.",
+    "title_examples": [
+     "How Big Is the Biggest Star, Really?"
+    ],
+    "evidence": [
+     "scale comparison videos"
+    ]
+   }
+  ]
+ },
+ "decision_rules": {
+  "compare_after": "10 published Shorts per mold, each measured at 48 h",
+  "keep_if": "median views >= 2x control, OR more subscribers per 1,000 views with equal or better retention",
+  "retire_if": "3 videos in a row stall in the first-test band (within +-15% of each other and of the channel's usual stall)",
+  "promote_to_long": "a Short with views >= 3x the channel's 30-upload median becomes the next long-video topic, same mold, same question in title and cover",
+  "north_star": "long-form watch hours per day (YouTube Analytics API, creatorContentType==videoOnDemand). Target 67 h/day to reach 4,000 h before 2027-01-31"
+ },
+ "formatos_queries": [
+  "what if the",
+  "what would happen if",
+  "how big is",
+  "second by second",
+  "to scale"
+ ]
+}
