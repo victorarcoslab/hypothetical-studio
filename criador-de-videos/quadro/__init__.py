@@ -116,6 +116,10 @@ def k_chart(c, b, box, st, W, H, r):
     gx, gy, gw, gh = x + w * 0.02, y + th + h * 0.08, w * 0.96, h - th - h * 0.2
     vmax = max(v for _, v in pts)
     vmin = min(0.0, min(v for _, v in pts))
+    if _num(b.get("vmax")) is not None:      # escala fixa (movimento.py: as barras crescem sem o eixo pular)
+        vmax = max(vmax, _num(b.get("vmax")))
+    if _num(b.get("vmin")) is not None:
+        vmin = min(vmin, _num(b.get("vmin")))
     rng = (vmax - vmin) or 1
     fy = lambda v: gy + gh - (v - vmin) / rng * gh
     c.drawLine(gx, gy + gh, gx + gw, gy + gh, stroke(st["mute"], max(2, H / 500)))

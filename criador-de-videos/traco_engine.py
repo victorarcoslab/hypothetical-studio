@@ -166,6 +166,22 @@ def render(shots: list[dict], plan_file: Path, characters: list, duration: float
         f = sdir / f"{s['index']:03d}.jpg"
         render_still(p["traco"], str(f), SW, SH, cast, seed=s["index"])
         stills.append(f)
+    # movimento real dentro de cada tomada (movimento.py): em vez de uma imagem parada, uma sequência curta de desenhos
+    mov = {}
+    try:
+        import movimento
+        if movimento.ligado():
+            tm = time.time()
+            movimento.novo_video()
+            for k, s in enumerate(shots):
+                seq = movimento.sequencia(lambda q, f, i=s["index"]: render_still(q, f, SW, SH, cast, seed=i),
+                                          by[s["index"]]["traco"], s["end"] - s["start"], str(sdir / f"{s['index']:03d}"), log)
+                if seq:
+                    mov[str(stills[k])] = seq
+            log(f"[traco] movimento em {len(mov)}/{len(shots)} tomadas ({time.time() - tm:.0f}s)")
+    except Exception as e:  # noqa: BLE001 - sem movimento o vídeo sai como antes
+        log(f"[traco] movimento desligado nesta rodada ({type(e).__name__}: {str(e)[:80]})")
+        mov = {}
     x = C.X264
     cap = out_mp4.parent / f".{out_mp4.stem}.cap.ass"
     cap.write_text(caption_style(ass.read_text()))
@@ -185,14 +201,19 @@ def render(shots: list[dict], plan_file: Path, characters: list, duration: float
         except ImportError:
             cv2 = None
         for k, s in enumerate(shots):
-            im = Image.open(stills[k]).convert("RGB")
-            arr = np.asarray(im) if cv2 else None
+            _src = stills[k]
+            _seq, _cur = mov.get(str(_src)), None
             a = int(round(s["start"] * C.FPS))
             b = nframes if k == len(shots) - 1 else int(round(s["end"] * C.FPS))
             move = MOVES[(k + len(shots)) % len(MOVES)]
             n = max(1, b - a)
             while fi < b:
                 p = (fi - a) / n
+                _f = movimento.no_instante(_seq, (fi - a) / C.FPS) if _seq else _src
+                if _f != _cur:
+                    im = Image.open(_f).convert("RGB")
+                    arr = np.asarray(im) if cv2 else None
+                    _cur = _f
                 x0, y0, x1, y1 = _box(move, p)
                 if cv2:
                     M = np.float32([[(x1 - x0) / C.WIDTH, 0, x0], [0, (y1 - y0) / C.HEIGHT, y0]])
@@ -210,4 +231,4 @@ def render(shots: list[dict], plan_file: Path, characters: list, duration: float
     shutil.rmtree(sdir, ignore_errors=True)
     cap.unlink(missing_ok=True)
     log(f"[traco] {out_mp4.name}: {len(shots)} ilustrações em {time.time() - t0:.0f}s")
-    return {"stills": len(shots)}
+    return {"movimento": len(mov), "stills": len(shots)}
