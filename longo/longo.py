@@ -768,8 +768,9 @@ def step_capa(script: dict, seo: dict, m: Path) -> Path:
     if out.exists():
         return out
     try:
-        capa_historia_nova(script, seo, out)
-        return out
+        if json.loads((HERE / "modo.json").read_text()).get("capa_historia", False):   # desligada até o dono aprovar as amostras (2026-12-06)
+            capa_historia_nova(script, seo, out)
+            return out
     except Exception as e:  # noqa: BLE001
         log("capa da história falhou, usando a capa simples:", type(e).__name__, e)
     from PIL import Image, ImageDraw, ImageFont, ImageEnhance
