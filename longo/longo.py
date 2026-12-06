@@ -687,7 +687,10 @@ Answer JSON: {{"title": "max 65 characters, curiosity + clear benefit, truthful,
 "description": "2 short paragraphs: first sentence repeats the promise with the main keyword, then what the viewer
 will learn. No hashtags, no links, no timestamps.", "tags": ["12 to 18 search phrases people type, lower case"],
 "hashtags": ["3 hashtags without #"], "thumb_text": "2 to 4 words, a punchy number or tension, different words
-from the title", "thumb_beat": "the 'say' text of the single most visual, dramatic moment (copy its first 6 words)"}}""", temperature=0.7)
+from the title", "thumb_beat": "the 'say' text of the single most visual, dramatic moment (copy its first 6 words)",
+{_capa_hist().PROMPT_CONCEITO}}}
+Characters / subjects: {[c.get('name') for c in script.get('characters', [])]}
+Numbers in the story: {script.get('numbers', '')}""", temperature=0.7)
     title = seo.get("title", script["title"]).strip()
     if title == title.lower():                 # o Gemini às vezes devolve tudo em minúsculas
         small = {"a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "at", "for", "with", "by", "from", "as"}
@@ -707,15 +710,68 @@ from the title", "thumb_beat": "the 'say' text of the single most visual, dramat
         if t and n + len(t) + 1 <= 450:
             tags.append(t); n += len(t) + 1
     res = {"title": title, "description": desc, "tags": tags, "thumb_text": _cut(str(seo.get("thumb_text", "")), 28),
-           "thumb_beat": seo.get("thumb_beat", ""), "chapters": ch}
+           "thumb_beat": seo.get("thumb_beat", ""), "chapters": ch,
+           "thumb_concept": seo.get("thumb_concept") if isinstance(seo.get("thumb_concept"), dict) else None}
     jsave(out, res)
     return res
+
+
+def _capa_hist():
+    sys.path.insert(0, str(HERE.parent / "criador-de-videos"))   # traco (bonecos e desenho)
+    import capa_historia
+    return capa_historia
+
+
+def _qa_capa(capa: Path, script: dict, seo: dict) -> tuple[bool, str]:
+    """QA da capa (Gemini vendo a imagem). Sem Gemini: aprova."""
+    try:
+        v = ask_json("You are the strict thumbnail reviewer of a YouTube channel. You only reject real defects.",
+                     f"""Video title: {seo.get('title') or script.get('title')}\nPremise: {script.get('premise', '')}
+The image is the thumbnail. Judge it as it appears on a phone (small). Reject ONLY for: text cut off, overlapping or
+unreadable; the big object or what is written on it does not belong to this story or contradicts the title; a
+broken or garbled drawing; anything misleading.
+Answer JSON: {{"approve": true/false, "reason": "one short sentence"}}""", images=[str(capa)], temperature=0.1)
+        return bool(v.get("approve", True)), str(v.get("reason", ""))[:160]
+    except Exception as e:  # noqa: BLE001
+        return True, f"QA indisponível ({type(e).__name__})"
+
+
+def capa_historia_nova(script: dict, seo: dict, out: Path) -> dict:
+    """Capa específica da história (2026-12-06): objeto concreto da história enorme, protagonista reagindo (canais
+    com bonecos), seta, 2-4 palavras. Composição e paleta trocam a cada 3 dias (rodízio)."""
+    ch = _capa_hist()
+    conc = seo.get("thumb_concept") if isinstance(seo.get("thumb_concept"), dict) else None
+    conc = dict(conc or ch.conceito_por_regras(script, seo))
+    txt = re.sub(r"[^0-9]", "", " ".join(b["say"] for b in flat_beats(script)) + json.dumps(script.get("numbers", "")))
+    for k in ("object_text", "object_sub"):          # nunca mostrar na capa um número que o vídeo não diz
+        digs = re.sub(r"[^0-9]", "", str(conc.get(k) or ""))
+        if digs and digs not in txt:
+            conc[k] = ""
+    cast = {}
+    if getattr(visual, "NAME", "") == "traco":
+        from traco.auto import looks_from_cast
+        cast = looks_from_cast(script.get("characters"))
+    bloco = (datetime.now(timezone.utc).date() - date(2026, 12, 4)).days // 3
+    var = bloco + int(hashlib.md5(CANAL.get("nome", "").encode()).hexdigest(), 16) % 24
+    got = {}
+    for tentativa in range(2):
+        got = ch.compor(conc, cast, out, HERE / "fonts", var + tentativa * 3, seo.get("thumb_text", ""))
+        ok, motivo = _qa_capa(out, script, seo)
+        log(f"capa {got['layout']} {got['objeto']}: {'aprovada' if ok else 'reprovada: ' + motivo}")
+        if ok:
+            break
+    return got
 
 
 def step_capa(script: dict, seo: dict, m: Path) -> Path:
     out = m / "capa.jpg"
     if out.exists():
         return out
+    try:
+        capa_historia_nova(script, seo, out)
+        return out
+    except Exception as e:  # noqa: BLE001
+        log("capa da história falhou, usando a capa simples:", type(e).__name__, e)
     from PIL import Image, ImageDraw, ImageFont, ImageEnhance
     beats = flat_beats(script)
     key = " ".join(seo.get("thumb_beat", "").lower().split()[:5])
