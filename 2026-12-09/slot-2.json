@@ -1,0 +1,59 @@
+{
+ "slot": 2,
+ "day": "2026-12-09",
+ "title": "What if a red dwarf star replaced our Sun?",
+ "description": "Explore how Earth would change if we orbited a smaller, cooler star. Discover the science of tidal locking and the eternal twilight zone.\n\nFor education and entertainment only. Some scenes are simplified models of what science predicts. Script, 3D scenes and narration were produced with the help of AI tools.\n\n#shorts #space #whatif",
+ "tags": [
+  "space",
+  "science",
+  "astronomy",
+  "red dwarf",
+  "earth",
+  "physics",
+  "solar system",
+  "astrobiology",
+  "stars",
+  "hypothetical",
+  "education"
+ ],
+ "topic": "What if the Sun was replaced by a red dwarf star?",
+ "roteiro_title": "Swapping Our Sun for a Red Dwarf",
+ "qa": {
+  "ok": true,
+  "duracao": 65.42,
+  "problemas": [],
+  "avisos": [
+   "números na tela que a narração não diz: [100.0]"
+  ]
+ },
+ "tomadas": [
+  "planets",
+  "bars",
+  "objeto",
+  "line",
+  "news",
+  "planets",
+  "objeto",
+  "objeto",
+  "planets",
+  "quote",
+  "line",
+  "objeto",
+  "quote"
+ ],
+ "narracao": [
+  "What if our Sun was suddenly replaced by a red dwarf star?",
+  "A typical red dwarf has just 15 percent of our Sun's radius.",
+  "Since red dwarfs are cooler, our Earth would need to move closer.",
+  "At this new distance, a single year lasts only 21 days.",
+  "You would celebrate your birthday nearly 17 times every single calendar year.",
+  "With the star so close, tidal forces might lock Earth's rotation.",
+  "One side of our world would face perpetual, glowing crimson daylight forever.",
+  "The opposite side would freeze in an eternal, silent, starry night.",
+  "Yet, life could still thrive in the temperate twilight zone between.",
+  "This band of moderate climate would circle the entire planet completely.",
+  "Red dwarfs burn their fuel slowly, lasting trillions of years total.",
+  "Our new Sun would outlive the current universe's age many times.",
+  "Small stars are the quiet, long-burning engines of the cosmos."
+ ]
+}

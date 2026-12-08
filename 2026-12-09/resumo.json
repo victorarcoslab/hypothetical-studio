@@ -2,8 +2,19 @@
  {
   "slot": 1,
   "ok": true,
-  "duracao": 62.92,
+  "duracao": 65.55,
   "problemas": [],
-  "avisos": []
+  "avisos": [
+   "números na tela que a narração não diz: [1.0, 2.0, 14600000.0, 58400000.0]"
+  ]
+ },
+ {
+  "slot": 2,
+  "ok": true,
+  "duracao": 65.42,
+  "problemas": [],
+  "avisos": [
+   "números na tela que a narração não diz: [100.0]"
+  ]
  }
 ]

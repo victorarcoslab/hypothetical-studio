@@ -1,0 +1,259 @@
+{
+ "topic": "What if the Sun was replaced by a red dwarf star?",
+ "title": "Swapping Our Sun for a Red Dwarf",
+ "character": "Astrophysicist",
+ "retention_devices": "Peak is the orbital shift; each beat builds momentum by narrowing the habitable distance.",
+ "beats": [
+  {
+   "say": "What if our Sun was suddenly replaced by a red dwarf star?",
+   "emotion": "wonder",
+   "shot": {
+    "type": "planets",
+    "title": "Sun vs Proxima",
+    "bodies": [
+     {
+      "type": "sun",
+      "name": "Sun",
+      "size": 109.0
+     },
+     {
+      "type": "red_dwarf",
+      "name": "Red Dwarf",
+      "size": 15.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "A typical red dwarf has just 15 percent of our Sun's radius.",
+   "emotion": "calm",
+   "shot": {
+    "type": "bars",
+    "title": "RADIUS",
+    "subtitle": "Relative Size (Sun=100)",
+    "fmt": "{:,}",
+    "items": [
+     {
+      "label": "Sun",
+      "value": 100.0
+     },
+     {
+      "label": "Red Dwar",
+      "value": 15.0
+     }
+    ],
+    "hero": 1
+   }
+  },
+  {
+   "say": "Since red dwarfs are cooler, our Earth would need to move closer.",
+   "emotion": "curious",
+   "shot": {
+    "type": "objeto",
+    "object": "alarm_clock",
+    "title": "Orbital Shift",
+    "name": "New Distance",
+    "display": "0.15 AU",
+    "fill": 0.2,
+    "callouts": [
+     {
+      "label": "Old Orbit",
+      "sub": "1.0 AU"
+     },
+     {
+      "label": "New Orbit",
+      "sub": "0.15 AU"
+     }
+    ]
+   }
+  },
+  {
+   "say": "At this new distance, a single year lasts only 21 days.",
+   "emotion": "surprised",
+   "shot": {
+    "type": "line",
+    "title": "Year Duration",
+    "subtitle": "Length in Earth Days",
+    "fmt": "{:,}",
+    "points": [
+     365.0,
+     270.0,
+     180.0,
+     90.0,
+     21.0
+    ],
+    "x_labels": [
+     "Start",
+     "Now"
+    ]
+   }
+  },
+  {
+   "say": "You would celebrate your birthday nearly 17 times every single calendar year.",
+   "emotion": "amused",
+   "shot": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "BIRTHDAY RUSH",
+      "17 PARTIES",
+      "EVERY YEAR"
+     ],
+     "circle": "17 PARTIES",
+     "sub": "Our calendar is forever changed by the rapid 21 day orbit."
+    }
+   }
+  },
+  {
+   "say": "With the star so close, tidal forces might lock Earth's rotation.",
+   "emotion": "tense",
+   "shot": {
+    "type": "planets",
+    "title": "Tidal Locking",
+    "bodies": [
+     {
+      "type": "red_dwarf",
+      "name": "Red Dwarf",
+      "size": 15.0
+     },
+     {
+      "type": "earth",
+      "name": "Earth",
+      "size": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "One side of our world would face perpetual, glowing crimson daylight forever.",
+   "emotion": "wonder",
+   "shot": {
+    "type": "objeto",
+    "object": "candle",
+    "title": "Endless Daylight",
+    "name": "Day Side",
+    "display": "Always",
+    "fill": 0.9,
+    "callouts": [
+     {
+      "label": "Light Source",
+      "sub": "Constant Red Dwarf Glow"
+     },
+     {
+      "label": "Temperature",
+      "sub": "Steady surface warmth"
+     }
+    ]
+   }
+  },
+  {
+   "say": "The opposite side would freeze in an eternal, silent, starry night.",
+   "emotion": "calm",
+   "shot": {
+    "type": "objeto",
+    "object": "mug",
+    "title": "Night Side",
+    "name": "Cold Zone",
+    "display": "-100 C",
+    "fill": 0.1,
+    "callouts": [
+     {
+      "label": "Darkness",
+      "sub": "Permanent shadow"
+     },
+     {
+      "label": "Ice",
+      "sub": "Frozen atmosphere"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Yet, life could still thrive in the temperate twilight zone between.",
+   "emotion": "hopeful",
+   "shot": {
+    "type": "planets",
+    "title": "Habitable Ring",
+    "bodies": [
+     {
+      "type": "earth",
+      "name": "Twilight",
+      "size": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "This band of moderate climate would circle the entire planet completely.",
+   "emotion": "calm",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "climate would",
+     "circle the",
+     "entire planet",
+     "completely"
+    ],
+    "highlight": "completely"
+   }
+  },
+  {
+   "say": "Red dwarfs burn their fuel slowly, lasting trillions of years total.",
+   "emotion": "wonder",
+   "shot": {
+    "type": "line",
+    "title": "Star Lifespan",
+    "subtitle": "Trillions of years",
+    "fmt": "{:,}",
+    "points": [
+     10.0,
+     100.0,
+     1000.0,
+     10000.0
+    ],
+    "x_labels": [
+     "Sun",
+     "Red Dwarf"
+    ]
+   }
+  },
+  {
+   "say": "Our new Sun would outlive the current universe's age many times.",
+   "emotion": "awed",
+   "shot": {
+    "type": "objeto",
+    "object": "notebook",
+    "title": "Final Lesson",
+    "name": "Stability",
+    "display": "Infinite",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Dwarf Life",
+      "sub": "Long-term stellar stability"
+     },
+     {
+      "label": "Physics",
+      "sub": "Lower mass equals longevity"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Small stars are the quiet, long-burning engines of the cosmos.",
+   "emotion": "peaceful",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "Small stars",
+     "are the",
+     "infinite",
+     "anchors."
+    ],
+    "highlight": "infinite"
+   }
+  }
+ ],
+ "words": 147,
+ "angulo": "what if the Sun changed for a moment or for good (switched off, smaller, replaced by another star)"
+}

@@ -1,0 +1,296 @@
+{
+ "day": "2026-12-09",
+ "slot": 2,
+ "fps": 24,
+ "total": 65.418,
+ "shots": [
+  {
+   "i": 0,
+   "start": 0.0,
+   "end": 4.35,
+   "spec": {
+    "type": "planets",
+    "title": "Sun vs Proxima",
+    "bodies": [
+     {
+      "type": "sun",
+      "name": "Sun",
+      "size": 109.0
+     },
+     {
+      "type": "red_dwarf",
+      "name": "Red Dwarf",
+      "size": 15.0
+     }
+    ],
+    "frames": 104,
+    "seed": 43
+   }
+  },
+  {
+   "i": 1,
+   "start": 4.35,
+   "end": 9.362,
+   "spec": {
+    "type": "bars",
+    "title": "RADIUS",
+    "subtitle": "Relative Size (Sun=100)",
+    "fmt": "{:,}",
+    "items": [
+     {
+      "label": "Sun",
+      "value": 100.0
+     },
+     {
+      "label": "Red Dwar",
+      "value": 15.0
+     }
+    ],
+    "hero": 1,
+    "frames": 120,
+    "seed": 43
+   }
+  },
+  {
+   "i": 2,
+   "start": 9.362,
+   "end": 13.777,
+   "spec": {
+    "type": "objeto",
+    "object": "alarm_clock",
+    "title": "Orbital Shift",
+    "name": "New Distance",
+    "display": "0.15 AU",
+    "fill": 0.2,
+    "callouts": [
+     {
+      "label": "Old Orbit",
+      "sub": "1.0 AU"
+     },
+     {
+      "label": "New Orbit",
+      "sub": "0.15 AU"
+     }
+    ],
+    "frames": 106,
+    "seed": 45
+   }
+  },
+  {
+   "i": 3,
+   "start": 13.777,
+   "end": 18.76,
+   "spec": {
+    "type": "line",
+    "title": "Year Duration",
+    "subtitle": "Length in Earth Days",
+    "fmt": "{:,}",
+    "points": [
+     365.0,
+     270.0,
+     180.0,
+     90.0,
+     21.0
+    ],
+    "x_labels": [
+     "Start",
+     "Now"
+    ],
+    "frames": 120,
+    "seed": 43
+   }
+  },
+  {
+   "i": 4,
+   "start": 18.76,
+   "end": 24.782,
+   "spec": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "BIRTHDAY RUSH",
+      "17 PARTIES",
+      "EVERY YEAR"
+     ],
+     "circle": "17 PARTIES",
+     "sub": "Our calendar is forever changed by the rapid 21 day orbit."
+    },
+    "frames": 145,
+    "seed": 43
+   }
+  },
+  {
+   "i": 5,
+   "start": 24.782,
+   "end": 29.793,
+   "spec": {
+    "type": "planets",
+    "title": "Tidal Locking",
+    "bodies": [
+     {
+      "type": "red_dwarf",
+      "name": "Red Dwarf",
+      "size": 15.0
+     },
+     {
+      "type": "earth",
+      "name": "Earth",
+      "size": 1.0
+     }
+    ],
+    "frames": 120,
+    "seed": 43
+   }
+  },
+  {
+   "i": 6,
+   "start": 29.793,
+   "end": 35.266,
+   "spec": {
+    "type": "objeto",
+    "object": "candle",
+    "title": "Endless Daylight",
+    "name": "Day Side",
+    "display": "Always",
+    "fill": 0.9,
+    "callouts": [
+     {
+      "label": "Light Source",
+      "sub": "Constant Red Dwarf Glow"
+     },
+     {
+      "label": "Temperature",
+      "sub": "Steady surface warmth"
+     }
+    ],
+    "frames": 131,
+    "seed": 49
+   }
+  },
+  {
+   "i": 7,
+   "start": 35.266,
+   "end": 39.927,
+   "spec": {
+    "type": "objeto",
+    "object": "mug",
+    "title": "Night Side",
+    "name": "Cold Zone",
+    "display": "-100 C",
+    "fill": 0.1,
+    "callouts": [
+     {
+      "label": "Darkness",
+      "sub": "Permanent shadow"
+     },
+     {
+      "label": "Ice",
+      "sub": "Frozen atmosphere"
+     }
+    ],
+    "frames": 112,
+    "seed": 50
+   }
+  },
+  {
+   "i": 8,
+   "start": 39.927,
+   "end": 44.425,
+   "spec": {
+    "type": "planets",
+    "title": "Habitable Ring",
+    "bodies": [
+     {
+      "type": "earth",
+      "name": "Twilight",
+      "size": 1.0
+     }
+    ],
+    "frames": 108,
+    "seed": 43
+   }
+  },
+  {
+   "i": 9,
+   "start": 44.425,
+   "end": 49.673,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "climate would",
+     "circle the",
+     "entire planet",
+     "completely"
+    ],
+    "highlight": "completely",
+    "frames": 126,
+    "seed": 43
+   }
+  },
+  {
+   "i": 10,
+   "start": 49.673,
+   "end": 55.29,
+   "spec": {
+    "type": "line",
+    "title": "Star Lifespan",
+    "subtitle": "Trillions of years",
+    "fmt": "{:,}",
+    "points": [
+     10.0,
+     100.0,
+     1000.0,
+     10000.0
+    ],
+    "x_labels": [
+     "Sun",
+     "Red Dwarf"
+    ],
+    "frames": 135,
+    "seed": 43
+   }
+  },
+  {
+   "i": 11,
+   "start": 55.29,
+   "end": 59.949,
+   "spec": {
+    "type": "objeto",
+    "object": "notebook",
+    "title": "Final Lesson",
+    "name": "Stability",
+    "display": "Infinite",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Dwarf Life",
+      "sub": "Long-term stellar stability"
+     },
+     {
+      "label": "Physics",
+      "sub": "Lower mass equals longevity"
+     }
+    ],
+    "frames": 112,
+    "seed": 54
+   }
+  },
+  {
+   "i": 12,
+   "start": 59.949,
+   "end": 65.418,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "Small stars",
+     "are the",
+     "infinite",
+     "anchors."
+    ],
+    "highlight": "infinite",
+    "frames": 131,
+    "seed": 43
+   }
+  }
+ ]
+}
