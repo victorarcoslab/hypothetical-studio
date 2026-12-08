@@ -19,7 +19,7 @@ concurrency: {group: "shorts3d-${{ github.event_name == 'push' && github.run_id 
 jobs:
   prep:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 100
     outputs:
       day: ${{ steps.c.outputs.day }}
       slots: ${{ steps.c.outputs.slots }}
