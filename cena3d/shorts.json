@@ -53,5 +53,6 @@
   "what if something tiny met something huge (a grain of sand at near light speed, a teaspoon of neutron star)"
  ],
  "sem_dinheiro": true,
- "quadro_estilo": "espaco"
+ "quadro_estilo": "espaco",
+ "auditor": "You are a strict physics and astronomy checker for a short what-if science script. Recompute every number and comparison (sizes, distances, speeds, times, temperatures, forces) from established science. Reject the script if any figure is off by more than 10 percent without being presented as rough, if a consequence contradicts established physics, if speculation is presented as fact, or if any sentence is garbled."
 }
