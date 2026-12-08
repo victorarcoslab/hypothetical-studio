@@ -1,0 +1,57 @@
+{
+ "ativo": true,
+ "canal": "Hypothetical Hours",
+ "voz": "bf_isabella",
+ "velocidade": 1.0,
+ "horarios_utc": [
+  "15:05",
+  "19:05",
+  "23:05"
+ ],
+ "tipos": [
+  "planets",
+  "bars",
+  "objeto",
+  "line",
+  "news",
+  "quote"
+ ],
+ "objetos": [
+  "hourglass",
+  "alarm_clock",
+  "notebook",
+  "candle",
+  "mug"
+ ],
+ "estilo": "You write for \"Hypothetical Hours\", an English YouTube channel that answers impossible what-if questions about space, Earth and physics with real science. Audience: curious teens and adults 13-45, US/UK. Tone: calm, warm, wonder-filled, precise, never alarmist (long videos should feel good to fall asleep to). Structure: the question, then a ladder of consequences in time (the first second, minute, day, year, far future), each step one real number and one comparison the viewer can feel, ending with the physical idea the viewer now understands. Rules: established science only, speculation labelled as such, every number real and consistent (put the key figures in the \"numbers\" field), no doom hype, no pseudoscience, no religion or politics, educational, advertiser-friendly, no profanity.",
+ "regra_gancho": "- Beat 1 is the hook: 9 words or fewer, ONE impossible what-if question about space, Earth or physics, and its\n  shot is \"planets\" or \"news\" (never \"quote\").\n- No fictional character: speak to the viewer (\"you\"). The Short is a ladder of consequences in time (the first second, the first minute, a day, a year). Use \"planets\" at least four times with different bodies or sizes (sizes are relative radii and must be real: Earth 1, Moon 0.27, Mars 0.53, Jupiter 11, Saturn 9.1, Sun 109), \"bars\" to compare numbers of the same unit (fmt \"{:,}\" and the unit in the subtitle), \"line\" for something rising or falling over time, \"objeto\" for the steps in time (alarm_clock with the time, hourglass for what is left, candle for light and heat, mug for something everyday used as a comparison, notebook for the idea in one written line), \"news\" for the headline the event would make (invented newspaper name).\n- Every figure on screen is said in the narration; one real number and one comparison the viewer can feel per step.",
+ "regra_conteudo": "- Established science only, speculation labelled as such, every number real and consistent; if you are not sure of a figure, leave it out. Calm and wonder-filled, never doom. End with the physical idea the viewer now understands.",
+ "regra_titulo": "the what-if question itself, short and concrete",
+ "gancho_objeto": "hourglass",
+ "gancho_display": "",
+ "hashtags": "#shorts #space #whatif",
+ "tags_reserva": [
+  "what if",
+  "space",
+  "science"
+ ],
+ "tiktok_tags": "#whatif #space #science #fyp",
+ "proibido": [
+  "the world will end",
+  "nasa is hiding",
+  "flat earth",
+  "aliens confirmed"
+ ],
+ "aviso": "For education and entertainment only. Some scenes are simplified models of what science predicts. Script, 3D scenes and narration were produced with the help of AI tools.",
+ "angulos": [
+  "what if something about the Moon changed (closer, gone, twice as big)",
+  "what if the Sun changed for a moment or for good (switched off, smaller, replaced by another star)",
+  "what if Earth itself changed (stopped spinning, no tilt, twice the gravity, a day of 12 hours)",
+  "what if you travelled or fell somewhere impossible (through the Earth, to Jupiter, near a black hole)",
+  "what if a planet were moved (Jupiter where Mars is, Earth with Saturn's rings)",
+  "what if one constant of nature were slightly different (speed of light, gravity)",
+  "what if something tiny met something huge (a grain of sand at near light speed, a teaspoon of neutron star)"
+ ],
+ "sem_dinheiro": true,
+ "quadro_estilo": "espaco"
+}
