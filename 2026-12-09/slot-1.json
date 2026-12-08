@@ -1,0 +1,58 @@
+{
+ "slot": 1,
+ "day": "2026-12-09",
+ "title": "What If the Moon Instantly Disappeared?",
+ "description": "If the Moon vanished, ocean tides would drop by 60 percent and nights would become 200 times darker. Without its gravitational pull, Earth's stable axial tilt would eventually begin to wobble wildly.\n\nFor education and entertainment only. Some scenes are simplified models of what science predicts. Script, 3D scenes and narration were produced with the help of AI tools.\n\n#shorts #space #whatif",
+ "tags": [
+  "astronomy",
+  "space",
+  "physics",
+  "what if",
+  "moon",
+  "earth",
+  "tides",
+  "science",
+  "gravity",
+  "astrophysics"
+ ],
+ "topic": "What if the Moon instantly vanished?",
+ "roteiro_title": "What If the Moon Instantly Vanished?",
+ "qa": {
+  "ok": true,
+  "duracao": 62.92,
+  "problemas": [],
+  "avisos": []
+ },
+ "tomadas": [
+  "planets",
+  "objeto",
+  "quote",
+  "planets",
+  "bars",
+  "line",
+  "news",
+  "objeto",
+  "bars",
+  "objeto",
+  "planets",
+  "line",
+  "planets",
+  "quote"
+ ],
+ "narracao": [
+  "What if the Moon instantly vanished from our night sky?",
+  "At second 1, light travels for 1.3 seconds before fading completely away.",
+  "The sky turns completely dark as reflected sunlight vanishes forever.",
+  "At minute 1, ocean gravity shifts as lunar pull stops abruptly.",
+  "Our oceans get 60 percent tide force from Moon and 40 from Sun.",
+  "Without lunar pull, the 60 percent tide from the Moon drops to 0.",
+  "Only 40 percent tide force remains, driven solely by our distant Sun.",
+  "By night 1, full moon light of 0.2 lux drops down to zero.",
+  "With starlight at 0.001 lux, night becomes 200 times dimmer.",
+  "At year 1, Earth's rotation spin rate stabilizes completely.",
+  "Lunar friction normally adds 2 milliseconds to our day every 100 years.",
+  "Over 500 years, our day would have gained 10 whole milliseconds.",
+  "Without lunar gravity, Earth's 23.5 degree tilt begins to wobble wildly.",
+  "The Moon is not just light, but Earth's gravitational anchor."
+ ]
+}

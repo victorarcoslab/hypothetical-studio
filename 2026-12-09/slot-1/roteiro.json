@@ -1,0 +1,276 @@
+{
+ "topic": "What if the Moon instantly vanished?",
+ "title": "What If the Moon Instantly Vanished?",
+ "character": "Narrator, hypothetical physicist",
+ "retention_devices": "Peak is Beat 9 with the 200x brightness drop; re-hook at Beat 4 (ocean tide shift) and Beat 10 (planetary rotation stability).",
+ "beats": [
+  {
+   "say": "What if the Moon instantly vanished from our night sky?",
+   "emotion": "wonder",
+   "shot": {
+    "type": "planets",
+    "title": "Earth and Moon",
+    "bodies": [
+     {
+      "type": "earth",
+      "name": "Earth",
+      "size": 1.0
+     },
+     {
+      "type": "moon",
+      "name": "Moon",
+      "size": 0.27
+     }
+    ]
+   }
+  },
+  {
+   "say": "At second 1, light travels for 1.3 seconds before fading completely away.",
+   "emotion": "curiosity",
+   "shot": {
+    "type": "objeto",
+    "object": "alarm_clock",
+    "title": "Light Travel Time",
+    "name": "Moonlight",
+    "display": "1.3s",
+    "fill": 1.0,
+    "callouts": [
+     {
+      "label": "Light Delay",
+      "sub": "1.3 seconds"
+     },
+     {
+      "label": "Target",
+      "sub": "Earth Surface"
+     }
+    ]
+   }
+  },
+  {
+   "say": "The sky turns completely dark as reflected sunlight vanishes forever.",
+   "emotion": "mystery",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "THE MOONLIGHT",
+     "FADES OUT"
+    ],
+    "highlight": "FADES"
+   }
+  },
+  {
+   "say": "At minute 1, ocean gravity shifts as lunar pull stops abruptly.",
+   "emotion": "tension",
+   "shot": {
+    "type": "planets",
+    "title": "Earth Isolated",
+    "bodies": [
+     {
+      "type": "earth",
+      "name": "Earth",
+      "size": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "Our oceans get 60 percent tide force from Moon and 40 from Sun.",
+   "emotion": "realization",
+   "shot": {
+    "type": "bars",
+    "title": "TIDE SOURCES",
+    "subtitle": "percent of tide force",
+    "fmt": "{}%",
+    "items": [
+     {
+      "label": "Moon",
+      "value": 60.0
+     },
+     {
+      "label": "Sun",
+      "value": 40.0
+     }
+    ],
+    "hero": 0
+   }
+  },
+  {
+   "say": "Without lunar pull, the 60 percent tide from the Moon drops to 0.",
+   "emotion": "shock",
+   "shot": {
+    "type": "line",
+    "title": "Lunar Tide Force",
+    "subtitle": "percent remaining",
+    "fmt": "{}%",
+    "points": [
+     60.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "x_labels": [
+     "Before",
+     "After"
+    ]
+   }
+  },
+  {
+   "say": "Only 40 percent tide force remains, driven solely by our distant Sun.",
+   "emotion": "relief",
+   "shot": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "OCEAN TIDES",
+      "DROP BY 60%",
+      "OVERNIGHT"
+     ],
+     "circle": "60%",
+     "sub": "Solar tides keep 40 percent of ocean movement active"
+    }
+   }
+  },
+  {
+   "say": "By night 1, full moon light of 0.2 lux drops down to zero.",
+   "emotion": "gloom",
+   "shot": {
+    "type": "objeto",
+    "object": "candle",
+    "title": "Night Illumination",
+    "name": "Moonlight",
+    "display": "0.2 lux",
+    "fill": 0.1,
+    "callouts": [
+     {
+      "label": "Full Moon",
+      "sub": "0.2 lux"
+     },
+     {
+      "label": "Vanished",
+      "sub": "0.0 lux"
+     }
+    ]
+   }
+  },
+  {
+   "say": "With starlight at 0.001 lux, night becomes 200 times dimmer.",
+   "emotion": "awe",
+   "shot": {
+    "type": "bars",
+    "title": "NIGHT INTENSITY",
+    "subtitle": "lux level",
+    "fmt": "{:,}",
+    "items": [
+     {
+      "label": "Moon",
+      "value": 0.2
+     },
+     {
+      "label": "Stars",
+      "value": 0.001
+     }
+    ],
+    "hero": 1
+   }
+  },
+  {
+   "say": "At year 1, Earth's rotation spin rate stabilizes completely.",
+   "emotion": "intrigue",
+   "shot": {
+    "type": "objeto",
+    "object": "notebook",
+    "title": "Spin Friction",
+    "name": "Day Length",
+    "display": "0 ms",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Lunar Drag",
+      "sub": "Stopped"
+     },
+     {
+      "label": "Day Length",
+      "sub": "Constant"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Lunar friction normally adds 2 milliseconds to our day every 100 years.",
+   "emotion": "fascination",
+   "shot": {
+    "type": "planets",
+    "title": "Solar System",
+    "bodies": [
+     {
+      "type": "earth",
+      "name": "Earth",
+      "size": 1.0
+     },
+     {
+      "type": "sun",
+      "name": "Sun",
+      "size": 109.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "Over 500 years, our day would have gained 10 whole milliseconds.",
+   "emotion": "clarity",
+   "shot": {
+    "type": "line",
+    "title": "Time Drag Added",
+    "subtitle": "milliseconds",
+    "fmt": "{:,}",
+    "points": [
+     0.0,
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0
+    ],
+    "x_labels": [
+     "Year 0",
+     "Year 500"
+    ]
+   }
+  },
+  {
+   "say": "Without lunar gravity, Earth's 23.5 degree tilt begins to wobble wildly.",
+   "emotion": "apprehension",
+   "shot": {
+    "type": "planets",
+    "title": "Axial Shift",
+    "bodies": [
+     {
+      "type": "earth",
+      "name": "Earth",
+      "size": 1.0
+     },
+     {
+      "type": "mars",
+      "name": "Mars",
+      "size": 0.53
+     }
+    ]
+   }
+  },
+  {
+   "say": "The Moon is not just light, but Earth's gravitational anchor.",
+   "emotion": "wonder",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "THE MOON IS",
+     "EARTH'S GRAVITY",
+     "ANCHOR"
+    ],
+    "highlight": "ANCHOR"
+   }
+  }
+ ],
+ "words": 157,
+ "angulo": "what if something about the Moon changed (closer, gone, twice as big)"
+}
