@@ -1,0 +1,21 @@
+{
+ "day": "2026-12-09",
+ "videos": [
+  {
+   "slot": 1,
+   "id": "D2tZ-wNRNlE",
+   "title": "What If the Moon Was Twice as Big?",
+   "topic": "What if the Moon was twice as big?",
+   "publish_at": "2026-12-09T15:05:00+00:00",
+   "estilo": "cena3d"
+  },
+  {
+   "slot": 2,
+   "id": "0X8NEOMguws",
+   "title": "What if a red dwarf star replaced our Sun?",
+   "topic": "What if the Sun was replaced by a red dwarf star?",
+   "publish_at": "2026-12-09T19:05:00+00:00",
+   "estilo": "cena3d"
+  }
+ ]
+}
