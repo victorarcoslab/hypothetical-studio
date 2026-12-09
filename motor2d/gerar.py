@@ -23,7 +23,7 @@ SCENES = {
     "stomach": "Inside the stomach, the prop floats in acid. effect 'acid'|'dissolve'|'none'. crack=true -> red X lands on 'on' (acid fails); else label = tag pointing at the prop.",
     "gut": "X-ray intestine, the prop travels all the way through it (passing through the body).",
     "timer": "Stopwatch spinning, labels = 2-3 short time steps (e.g. ['HOUR 1','HOUR 2']). exit=true -> the prop zips away on 'on' (it's gone/out).",
-    "myth": "Tear-off card with big (<=4 chars, e.g. '7') and small (<=8 chars, e.g. 'YEARS'); a red X slams on 'on'. Use to bust a myth.",
+    "myth": "ONLY for a popular belief that is FALSE (the red X means: not true). Tear-off card with big (<=4 chars, e.g. '7') and small (<=8 chars, e.g. 'YEARS'); a red X slams on 'on'. Use to bust a myth.",
     "danger": "The prop in a pulsing red ring with a warning sign; label = red pill (e.g. 'TOXIC'). crack=true shows it cracked open.",
     "number": "One huge value (big, <=8 chars, e.g. '37°C', '3X', '200') pops on 'on', label = pill under it; optional prop above.",
     "versus": "Two props side by side: prop (left, wrong) and prop2 (right, right), label/label2 under them; on 'on' red X on the left, check on the right.",
@@ -33,7 +33,7 @@ SCENES = {
 }
 PROPS = ["gum", "pit", "cherry", "coin", "ice", "drop", "tablet", "battery", "magnet", "bulb", "phone", "seed", "bean", "bone",
          "apple", "egg", "coffee", "candy", "bubble", "brain", "lungs", "bacteria", "sun"]
-BANNED = ["swallowing gum", "swallowing a cherry pit"]
+BANNED = ["swallowing gum", "swallowing a cherry pit", "any fruit seed or pit"]
 
 SYSTEM = f"""You write and direct 19-second faceless YouTube Shorts for the channel "Hypothetical Hours"
 ("impossible questions, real science, one step at a time"), in the flat 2D "what happens if" style: a simple cartoon
@@ -133,7 +133,7 @@ def main():
     feitos = json.loads((HERE / "feitos.json").read_text()) if (HERE / "feitos.json").exists() else []
     avoid = BANNED + feitos
     user = (f"Topic: {a.tema}" if a.tema else "Pick ONE fresh, surprising topic yourself.") + \
-        "\nAlready made (never repeat or come close): " + "; ".join(avoid[-80:])
+        "\nAlready made (never repeat, never the same kind of object or the same idea): " + "; ".join(avoid[-80:])
     feedback = ""
     for attempt in range(5):
         d = ask_json(SYSTEM, user + feedback, temperature=0.9)
