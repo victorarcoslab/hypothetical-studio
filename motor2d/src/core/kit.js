@@ -387,7 +387,7 @@ const PROPS = {
   magnet: () => { ctx.lineCap = 'butt'; ctx.beginPath(); ctx.arc(0, -6, 40, Math.PI, 0); ctx.strokeStyle = C.red; ctx.lineWidth = 34; ctx.stroke(); ctx.fillStyle = C.red; ctx.fillRect(-57, -8, 34, 40); ctx.fillRect(23, -8, 34, 40); ctx.fillStyle = '#C9CCD3'; ctx.fillRect(-57, 32, 34, 26); ctx.fillRect(23, 32, 34, 26); },
   bulb: () => { circle(0, -18, 46, C.yellow); ell(-16, -36, 12, 8, C.white, -0.6); rr(-22, 24, 44, 34, 8); ctx.fillStyle = '#9A9AA2'; ctx.fill(); },
   phone: () => { rr(-36, -64, 72, 128, 14); ctx.fillStyle = '#1E2A44'; ctx.fill(); rr(-29, -54, 58, 102, 6); ctx.fillStyle = '#4FD1E8'; ctx.fill(); circle(0, 56, 5, '#9A9AA2'); },
-  seed: () => { ell(0, 0, 26, 40, '#6B4A2A'); ell(-8, -12, 6, 12, '#9C7046', 0.3); },
+  seed: () => { ell(0, 0, 34, 50, '#4A3020'); ell(-3, -3, 30, 46, '#6B4A2A'); ell(-10, -16, 8, 14, '#9C7046', 0.3); },
   bean: () => { ctx.rotate(0.5); ell(0, 0, 50, 32, '#8A4B2A'); ell(4, 4, 40, 22, '#6E3A20'); ell(-18, -12, 12, 6, '#B46D44', -0.3); },
   bone: () => { line([[-40, 0], [40, 0]], '#F4EBDA', 30); for (const sx of [-1, 1]) for (const sy of [-1, 1]) circle(sx * 46, sy * 14, 18, '#F4EBDA'); },
   apple: () => { circle(-18, 8, 46, C.red); circle(18, 8, 46, C.red); ell(22, 14, 30, 40, '#B01F2F'); line([[0, -36], [6, -66]], '#5A3A20', 9); ell(26, -58, 22, 10, C.leaf, -0.4); ell(-26, -12, 12, 8, C.pinkLight, -0.6); },

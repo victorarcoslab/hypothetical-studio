@@ -23,7 +23,7 @@ export function buildShots(script) {
     if (key == null) { const ws = lineWords(i); key = (ws.length ? ws[Math.floor(ws.length * 0.6)].s : (L(i) + Le(i)) / 2) - st; }
     key = clamp(key, 0.15, Math.max(0.2, d0 - 0.25));
     const P = sc.prop || 'shape', P2 = sc.prop2 || 'shape';
-    const pin = (x, y, r) => K.prop(P, x, y, 0.55, r);
+    const pin = (x, y, r) => K.prop(P, x, y, 0.8, r);
     const base = { id: 'S' + String(i + 1).padStart(2, '0'), at: st, note: sc.type };
     if (i > 0) cue(st, 'whoosh');
 
@@ -106,7 +106,7 @@ export function buildShots(script) {
           K.xray(t); gut.draw();
           const u = eio(seg(lt, 0.05, d)), [x, y, a] = gut.at(u);
           ctx.save(); ctx.globalAlpha = 0.35; for (let k = 1; k < 6; k++) { const q = gut.at(Math.max(0, u - k * 0.012)); ctx.beginPath(); ctx.arc(q[0], q[1], 10 - k, 0, 7); ctx.fillStyle = C.cyan; ctx.fill(); } ctx.restore();
-          K.prop(P, x, y, 0.9, a);
+          K.prop(P, x, y, 1.3, a);
         } });
         cue(st + 0.1, 'slide', { dur: d0 - 0.2, gain: 0.6 });
         break;
