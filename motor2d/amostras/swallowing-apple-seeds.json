@@ -1,0 +1,96 @@
+{
+ "title": "What Happens If You Swallow an Apple Seed?",
+ "topic": "Swallowing apple seeds",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "lead": 0.4,
+ "outro": 0.8,
+ "gap": 0.22,
+ "music": "bed",
+ "sources": [
+  "https://www.poison.org/articles/are-apple-seeds-toxic",
+  "https://health.clevelandclinic.org/are-apple-seeds-poisonous"
+ ],
+ "lines": [
+  {
+   "text": "What happens if you swallow an apple seed?",
+   "caps": "WHAT *HAPPENS | IF YOU *SWALLOW | AN APPLE *SEED?",
+   "scene": {
+    "type": "hook",
+    "prop": "seed",
+    "action": "eat",
+    "on": "seed"
+   }
+  },
+  {
+   "text": "Well, it slides right down into your stomach,",
+   "caps": "WELL, IT *SLIDES | RIGHT *DOWN | INTO YOUR *STOMACH,",
+   "scene": {
+    "type": "xray_swallow",
+    "prop": "seed",
+    "on": "stomach"
+   }
+  },
+  {
+   "text": "where strong acid can't break its hard shell.",
+   "caps": "WHERE STRONG *ACID | CAN'T *BREAK | ITS HARD *SHELL.",
+   "scene": {
+    "type": "stomach",
+    "prop": "seed",
+    "effect": "acid",
+    "crack": true,
+    "on": "shell"
+   }
+  },
+  {
+   "text": "So it travels through your gut completely intact.",
+   "caps": "SO IT *TRAVELS | THROUGH YOUR *GUT | COMPLETELY *INTACT.",
+   "scene": {
+    "type": "gut",
+    "prop": "seed",
+    "on": "intact"
+   }
+  },
+  {
+   "text": "You'd need to crush a hundred seeds for cyanide!",
+   "caps": "*YOU'D NEED | TO *CRUSH | A HUNDRED *SEEDS | FOR *CYANIDE!",
+   "scene": {
+    "type": "myth",
+    "prop": "seed",
+    "big": "100",
+    "small": "SEEDS",
+    "on": "cyanide"
+   }
+  },
+  {
+   "text": "But if you crunch them, toxic chemicals escape.",
+   "caps": "*BUT IF | YOU *CRUNCH | THEM, *TOXIC | CHEMICALS *ESCAPE.",
+   "scene": {
+    "type": "danger",
+    "prop": "seed",
+    "label": "TOXIC CYANIDE",
+    "crack": true,
+    "on": "escape"
+   }
+  },
+  {
+   "text": "So spit seeds out before eating!",
+   "caps": "SO SPIT *SEEDS | OUT *BEFORE | *EATING!",
+   "scene": {
+    "type": "outro",
+    "prop": "seed",
+    "exit": true,
+    "on": "eating"
+   }
+  }
+ ],
+ "factcheck": {
+  "ok": true,
+  "problems": []
+ },
+ "duracao": 19.827,
+ "qa_visual": {
+  "ok": true,
+  "problems": []
+ }
+}
