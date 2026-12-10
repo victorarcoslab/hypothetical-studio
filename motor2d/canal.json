@@ -1,0 +1,54 @@
+{
+ "nome": "Hypothetical Hours",
+ "nicho": "impossible questions, real science, one step at a time",
+ "formato": "'What happens if...?' about your body or everyday science (food, sleep, temperature, everyday physics), step by step, with a myth and a twist.",
+ "cenas": [
+  "hook",
+  "xray_swallow",
+  "xray_heart",
+  "stomach",
+  "gut",
+  "timer",
+  "myth",
+  "danger",
+  "number",
+  "versus",
+  "crunch",
+  "travel",
+  "think",
+  "chart"
+ ],
+ "props": [
+  "coin",
+  "ice",
+  "drop",
+  "tablet",
+  "battery",
+  "magnet",
+  "bulb",
+  "bean",
+  "bone",
+  "apple",
+  "egg",
+  "coffee",
+  "candy",
+  "bubble",
+  "brain",
+  "lungs",
+  "bacteria",
+  "sun"
+ ],
+ "categoria": 28,
+ "hashtags": [
+  "#science",
+  "#whatif",
+  "#hypotheticalhours"
+ ],
+ "evitar": [
+  "swallowing gum",
+  "swallowing a cherry pit",
+  "swallowing apple seeds",
+  "any fruit seed or pit"
+ ],
+ "voz": "am_michael"
+}

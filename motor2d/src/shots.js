@@ -1,12 +1,12 @@
 // Automatic line: builds the shot list from script.json. Every line has a "scene" picked by Gemini from a fixed menu
 // (SCENES below), so no per-video code is written. Scene fields: type, prop, prop2, on (the word the key moment lands
 // on), label, label2, action, effect, labels, exit, crack, big, small, mood.
-import { ctx, C, W, H, clamp, lerp, seg, eo, eio, eob, rnd, bigText } from './core/lib.js';
+import { ctx, C, W, H, clamp, lerp, seg, eo, eio, eob, rnd, bigText, rr, circle, ell, line } from './core/lib.js';
 import { L, Le, Wd, T, lineWords } from './core/timing.js';
 import * as K from './core/kit.js';
 
 export const SCENE_TYPES = ['hook', 'react', 'xray_swallow', 'xray_heart', 'stomach', 'gut', 'timer', 'myth', 'danger',
-  'number', 'versus', 'crunch', 'travel', 'outro'];
+  'number', 'versus', 'crunch', 'travel', 'outro', 'chart', 'stack', 'map', 'phone', 'think', 'building', 'clue'];
 
 export function buildShots(script) {
   const S = [], CUES = [];
@@ -165,7 +165,7 @@ export function buildShots(script) {
         add({ ...base, cam: [540, 820], draw(lt) {
           bg();
           const inL = eob(seg(lt, 0, 0.35)), inR = eob(seg(lt, 0.15, 0.5));
-          K.prop(P, lerp(-200, 290, inL), 780, 2.2); K.prop(P2, lerp(1280, 790, inR), 780, 2.2);
+          K.prop(P, lerp(-200, 290, inL), 780, 3); K.prop(P2, lerp(1280, 790, inR), 780, 3);
           bigText('VS', 540, 780, 90, C.white, 0, inR);
           K.pill(up(sc.label || 'MYTH'), 290, 1060, 48, C.ink, C.white, inL); K.pill(up(sc.label2 || 'TRUTH'), 790, 1060, 48, C.ink, C.white, inR);
           if (lt > key) { const p = seg(lt, key, key + 0.2); K.redX(290, 780, lerp(0.9, 0.5, eo(p)), clamp(p * 3)); K.check(790, 560, 0.4, clamp(p * 3)); }
@@ -198,7 +198,109 @@ export function buildShots(script) {
         cue(st + 0.1, 'slide', { dur: d0 - 0.2, gain: 0.6 }); if (sc.label) cue(st + key, 'pop');
         break;
       }
-      default: {               // 'outro': hero wags a finger at camera, grin on key, optional prop flies out
+      case 'chart': {          // bars grow (values); effect 'down' = the last bar crashes red; big value + label on key
+        const vals = (Array.isArray(sc.values) && sc.values.length >= 2 ? sc.values : [30, 55, 80, sc.effect === 'down' ? 15 : 100]).slice(0, 5).map((v) => Math.max(1, +v || 1));
+        const mx = Math.max(...vals), nb = vals.length, bw = 600 / nb;
+        add({ ...base, cam: [540, 820], draw(lt) {
+          bg();
+          line([[180, 1150], [900, 1150]], C.ink, 10); line([[200, 360], [200, 1150]], C.ink, 10);
+          vals.forEach((v, k) => {
+            const last = k === nb - 1, grow = eob(seg(lt, 0.1 + k * 0.15, 0.45 + k * 0.15));
+            let h = v / mx * 700 * grow; const crash = last && sc.effect === 'down' && lt > key;
+            const col = last ? (sc.effect === 'down' ? C.red : C.yellow) : C.cyan;
+            rr(240 + k * bw + 14, 1150 - h, bw - 28, h, [12, 12, 0, 0]); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+            if (crash) K.arrow(240 + k * bw + bw / 2, 1150 - h - 140, 220, Math.PI / 2, clamp((lt - key) * 5));
+          });
+          if (sc.big && lt > key) bigText(up(sc.big).slice(0, 9), 540, 260, 150, C.yellow, -0.05, eob(seg(lt, key, key + 0.2)));
+          if (sc.label) K.pill(up(sc.label), 540, 420, 52, C.ink, C.white, lt > key ? eob(seg(lt, key, key + 0.3)) : 0);
+        } });
+        cue(st + 0.1, 'slide', { dur: 0.6, gain: 0.5 }); cue(st + key, sc.effect === 'down' ? 'slam' : 'pop', { gain: 0.7 });
+        break;
+      }
+      case 'stack': {          // copies of the prop pile up; big number + label on key
+        const N = 14;
+        add({ ...base, cam: [540, 900], zoom: 0.12, draw(lt, d) {
+          bg();
+          const step = Math.max(0.05, Math.min(0.12, (key - 0.1) / N));
+          for (let k = 0; k < N; k++) { const p = seg(lt, k * step, k * step + 0.35); if (p <= 0) continue;
+            const tx = 540 + (rnd(k) - 0.5) * 360, ty = 1120 - Math.floor(k / 4) * 70 - rnd(k + 3) * 20;
+            K.prop(P, lerp(tx, tx, p), lerp(-120, ty, eob(p)), 1.5, (rnd(k + 7) - 0.5) * 0.8); }
+          if (sc.big && lt > key) bigText(up(sc.big).slice(0, 9), 540, 420, 190, C.yellow, -0.05, eob(seg(lt, key, key + 0.2)));
+          if (sc.label) K.pill(up(sc.label), 540, 600, 56, C.ink, C.white, lt > key + 0.1 ? eob(seg(lt, key + 0.1, key + 0.4)) : 0);
+        } });
+        for (let k = 0; k < 6; k++) cue(st + k * 0.12 + 0.3, 'thud', { gain: 0.35 }); cue(st + key, 'pop');
+        break;
+      }
+      case 'map': {            // paper map: pin drops (where), route to a second point, gold date ribbon (big) / label
+        const spots = { north: [380, 520], south: [400, 1050], east: [820, 720], west: [250, 700], center: [560, 760], island: [820, 1110] };
+        const A = spots[sc.where] || spots.center, B = spots[sc.to] || null;
+        add({ ...base, cam: A, zoom: 0.25, draw(lt, d, t) {
+          K.paperMap(t);
+          if (B) K.route(A[0], A[1], B[0], B[1], eio(seg(lt, 0.2, Math.max(0.5, key))));
+          K.pin(A[0], A[1], 1.2, eob(seg(lt, 0.05, 0.4)));
+          if (B && lt > key) K.pin(B[0], B[1], 1.2, eob(seg(lt, key, key + 0.3)));
+          if (sc.prop) K.prop(P, A[0] + 150, A[1] - 120, 1.4, Math.sin(lt * 2) * 0.1);
+          if (sc.big) K.ribbon(up(sc.big).slice(0, 10), 540, 300, lt > key ? eob(seg(lt, key, key + 0.3)) : 0);
+          if (sc.label) K.pill(up(sc.label), 540, 430, 56, '#A3202F', C.white, lt > key ? eob(seg(lt, key, key + 0.3)) : 0);
+        } });
+        cue(st + 0.35, 'thud', { gain: 0.6 }); if (B) cue(st + 0.2, 'slide', { dur: Math.max(0.3, key - 0.2), gain: 0.5 }); cue(st + key, 'pop');
+        break;
+      }
+      case 'phone': {          // a phone with chat messages (labels); the last one turns red with a warning on key
+        const msgs = (sc.labels && sc.labels.length ? sc.labels : ['HEY!', 'URGENT', 'SEND IT NOW']).slice(0, 3).map((m) => String(m).slice(0, 18));
+        add({ ...base, cam: [540, 820], zoom: 0.1, draw(lt) {
+          bg();
+          rr(250, 300, 580, 980, 60); ctx.fillStyle = '#1E2A44'; ctx.fill(); rr(280, 360, 520, 860, 30); ctx.fillStyle = '#DDE7F0'; ctx.fill();
+          msgs.forEach((m, k) => { const t0 = 0.15 + k * Math.max(0.3, (key - 0.15) / msgs.length); K.bubble(m, k % 2 ? 780 : 300, 470 + k * 150, k % 2 === 1, eob(seg(lt, t0, t0 + 0.25)), k === msgs.length - 1 && lt > key); });
+          K.warning(540, 1060, lt > key ? eob(seg(lt, key, key + 0.3)) * 0.7 : 0);
+          if (sc.label) K.pill(up(sc.label), 540, 220, 56, C.red, C.white, lt > key ? eob(seg(lt, key, key + 0.3)) : 0);
+        } });
+        msgs.forEach((m, k) => cue(st + 0.15 + k * Math.max(0.3, (key - 0.15) / msgs.length), 'pop', { gain: 0.5 })); cue(st + key, 'alarm', { dur: 0.8 });
+        break;
+      }
+      case 'think': {          // room, hero thinking, thought cloud with the prop and/or a short label
+        add({ ...base, cam: [540, 700], zoom: 0.12, draw(lt) {
+          K.room();
+          K.man({ x: 420, y: 1350, s: 1.6, arm: K.ARM.mouth, mouth: lt > key ? (sc.mood === 'smirk' ? 'smirk' : 'o') : 'flat', smirk: sc.mood === 'smirk', eyes: 'n', brow: lt > key ? 1 : 0.4, look: 0.6 });
+          const a = eob(seg(lt, 0.1, 0.45));
+          for (const [x, y, r] of [[600, 720, 18], [650, 650, 28]]) { circle(x, y, (r + 6) * a, C.ink); circle(x, y, r * a, C.white); }
+          K.cloud(720, 430, 1.2, a);
+          if (sc.prop) K.prop(P, 720, sc.label ? 380 : 430, 1.5, Math.sin(lt * 3) * 0.15);
+          if (sc.label && lt > key) bigText(up(sc.label).slice(0, 12), 720, sc.prop ? 520 : 430, 64, C.yellow, -0.04, eob(seg(lt, key, key + 0.2)));
+        } });
+        cue(st + 0.2, 'sparkle', { dur: 0.6 }); cue(st + key, 'pop');
+        break;
+      }
+      case 'building': {       // a tower (company / structure) rises floor by floor; effect 'fall' = it cracks and tips over on key
+        const floors = 9, fall = sc.effect === 'fall';
+        add({ ...base, cam: [540, 800], draw(lt, d) {
+          bg(); ctx.fillStyle = C.floor; ctx.fillRect(-300, 1250, W + 600, 900);
+          const shown = Math.min(floors, Math.floor(eio(seg(lt, 0, Math.max(0.4, key - 0.1))) * floors) + 1);
+          const tip = fall && lt > key ? eio(seg(lt, key, key + 0.8)) : 0;
+          ctx.save(); ctx.translate(540, 1250); ctx.rotate(tip * 0.5); ctx.translate(-540, -1250);
+          for (let k = 0; k < shown; k++) { const y = 1250 - (k + 1) * 90; rr(370, y, 340, 88, 4); ctx.fillStyle = k % 2 ? '#5C6B82' : '#6A7A92'; ctx.fill(); for (let w = 0; w < 4; w++) { rr(392 + w * 80, y + 22, 50, 44, 4); ctx.fillStyle = tip > 0 ? '#F29AA7' : C.yellow; ctx.fill(); } }
+          if (sc.label) K.pill(up(sc.label), 540, 1250 - shown * 90 - 60, 50, C.ink, C.white, eob(seg(lt, 0.2, 0.5)));
+          ctx.restore();
+          if (tip > 0) { line([[540, 700], [500, 820], [570, 900], [520, 1020]], C.red, 12); K.burst(540, 1000, 2, 1 - tip); }
+          else if (!fall && lt > key) K.arrow(860, 700, 360, -Math.PI / 2, clamp((lt - key) * 5));
+        } });
+        cue(st + 0.1, 'slide', { dur: Math.max(0.3, key - 0.2), gain: 0.4 }); cue(st + key, fall ? 'slam' : 'pop');
+        break;
+      }
+      case 'clue': {           // mystery: dark room, spotlight on the prop (the clue), magnifier slides in, tag label on key
+        add({ ...base, cam: [540, 820], zoom: 0.2, draw(lt) {
+          ctx.fillStyle = '#1E2230'; ctx.fillRect(-300, -300, W + 600, H + 600);
+          ctx.save(); ctx.globalAlpha = 0.9; ell(540, 860, 330, 300, '#3A4058'); ctx.restore(); ell(540, 860, 260, 230, '#4A5170');
+          K.prop(P, 540, 860, 2.6, Math.sin(lt * 1.5) * 0.06);
+          const m = eio(seg(lt, 0.2, Math.max(0.5, key)));
+          K.prop('magnifier', lerp(1250, 640, m), lerp(400, 760, m), 2.4);
+          if (sc.label) K.tag(up(sc.label), 540, 380, 540, 700, 60, lt > key ? eob(seg(lt, key, key + 0.3)) : 0);
+          if (!sc.label && lt > key) K.prop('question', 820, 420, 2, 0.1);
+        } });
+        cue(st + 0.2, 'slide', { dur: Math.max(0.3, key - 0.2), gain: 0.5 }); cue(st + key, 'pop');
+        break;
+      }
+      default: {               // 'outro: hero wags a finger at camera, grin on key, optional prop flies out
         add({ ...base, cam: [540, 760], draw(lt) {
           K.room();
           const p = eio(seg(lt, 0, 0.5));

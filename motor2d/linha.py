@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PY = os.environ.get("MOTOR2D_PY", sys.executable)
-sys.path.insert(0, str(HERE.parent / "nuvem"))
+sys.path.insert(0, str(HERE))
 ALVO = float(os.environ.get("MOTOR2D_ALVO", "19"))
 
 QA = """You are the quality reviewer of a 9:16 flat 2D cartoon short. This is a contact sheet: one frame every 0.5 s,
@@ -47,6 +47,7 @@ def voice():
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--tema", default=""); ap.add_argument("--sem-gerar", action="store_true")
+    ap.add_argument("--publicar", action="store_true")
     a = ap.parse_args()
     from llm import ask_json
     for f in ("data", "review", "renders"):
@@ -79,8 +80,22 @@ def main():
     slug = "".join(c if c.isalnum() else "-" for c in s.get("topic") or s["title"]).strip("-").lower()[:40] or "short"
     shutil.copy(HERE / "renders/short.mp4", out / f"{slug}.mp4")
     shutil.copy(HERE / "review/all.jpg", out / f"{slug}.folha.jpg")
-    (out / f"{slug}.json").write_text(json.dumps({**s, "duracao": dur, "qa_visual": qa}, indent=1, ensure_ascii=False))
+    meta = out / f"{slug}.json"
+    meta.write_text(json.dumps({**s, "duracao": dur, "qa_visual": qa}, indent=1, ensure_ascii=False))
     print(f"PRONTO: saida/{slug}.mp4 ({dur:.1f}s)")
+    feitos_f = HERE / "feitos.json"
+    feitos = json.loads(feitos_f.read_text()) if feitos_f.exists() else []
+    feitos.append(f"{s.get('topic', '')}: {s['title']}")
+    feitos_f.write_text(json.dumps(feitos[-300:], indent=0, ensure_ascii=False))
+    lig = json.loads((HERE / "ligado.json").read_text()) if (HERE / "ligado.json").exists() else {}
+    if a.publicar and lig.get("publicar"):
+        if qa.get("ok") is False:
+            print("QA visual reprovou duas vezes: não publica", flush=True); return
+        import publicar
+        vid = publicar.main(str(out / f"{slug}.mp4"), str(meta))
+        hist = HERE / "publicados.jsonl"
+        with hist.open("a") as f:
+            f.write(json.dumps({"id": vid, "title": s["title"], "topic": s.get("topic", "")}, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":
