@@ -50,5 +50,43 @@
   "swallowing apple seeds",
   "any fruit seed or pit"
  ],
- "voz": "am_michael"
+ "voz": "am_michael",
+ "visual": {
+  "palette": {},
+  "host": {
+   "hair": "short"
+  },
+  "salas": [
+   "window",
+   "board"
+  ],
+  "capY": 1400,
+  "acentos": [
+   {
+    "shirt": "#3A7BD5",
+    "shirtShade": "#2F67BE"
+   },
+   {
+    "shirt": "#E0563B",
+    "shirtShade": "#C2452D"
+   },
+   {
+    "shirt": "#2BA58F",
+    "shirtShade": "#228A77"
+   }
+  ],
+  "musica": {
+   "tipo": "bed",
+   "bpm": [
+    100,
+    108,
+    116
+   ],
+   "tons": [
+    0,
+    2,
+    4
+   ]
+  }
+ }
 }
