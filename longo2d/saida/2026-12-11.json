@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-11",
+ "canal": "Hypothetical Hours",
+ "status": "publicado",
+ "at": "2026-12-11T09:51:18+00:00",
+ "title": "What If Earth Fell Into a Black Hole? The Real Science",
+ "topic": "What happens if Earth falls into a black hole",
+ "duration": 809.1,
+ "qa_visual": {
+  "ok": false,
+  "problems": [
+   "252.50: empty frame missing character",
+   "515.10: text label covers character"
+  ]
+ },
+ "words": 1785,
+ "minutos_de_maquina": 32.2,
+ "video_id": "lOFYxtXI-tw",
+ "url": "https://youtu.be/lOFYxtXI-tw",
+ "capa": "sem capa personalizada: capa: HTTP 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    ",
+ "etapa": "fim"
+}
