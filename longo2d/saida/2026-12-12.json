@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-12",
+ "canal": "Hypothetical Hours",
+ "status": "publicado",
+ "at": "2026-12-12T06:45:31+00:00",
+ "title": "What if Earth Passed Through a Giant Interstellar Cloud?",
+ "topic": "How interstellar gas clouds collapse the heliosphere and alter climate",
+ "duration": 826.4,
+ "qa_visual": {
+  "ok": false,
+  "problems": [
+   "time: 155.25: grammar error 'DENSITY EXERT' (subject-verb disagreement)",
+   "time: 424.35: factual error 'BILLIONS EQUATOR CITIES' (there are not billions of cities)",
+   "time: 796.95: visual contradiction (human anatomy used to represent the 'DYNAMIC SHIELD' of the solar system)"
+  ]
+ },
+ "words": 1799,
+ "minutos_de_maquina": 51.1,
+ "video_id": "OrwXYuWLcbI",
+ "url": "https://youtu.be/OrwXYuWLcbI",
+ "capa": "sem capa personalizada: capa: HTTP 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    ",
+ "etapa": "fim"
+}
