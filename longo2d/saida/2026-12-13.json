@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-13",
+ "canal": "Hypothetical Hours",
+ "status": "publicado",
+ "at": "2026-12-13T05:23:03+00:00",
+ "title": "What If Earth Was Trapped in a Globular Cluster?",
+ "topic": "Orbital mechanics and stellar dynamics in dense globular clusters",
+ "duration": 789.1,
+ "qa_visual": {
+  "ok": false,
+  "problems": [
+   "49.25: empty graph for star density",
+   "68.95: yellow lightbulb icon for blue straggler contradicts deep blue narration",
+   "167.45: smiley face icon contradicts severe consequences narration",
+   "640.25: bedroom scene used for deadly city label",
+   "659.95: bedroom scene used for rogue planet label"
+  ]
+ },
+ "words": 1916,
+ "minutos_de_maquina": 33.0,
+ "video_id": "VRjWYDdgfOQ",
+ "url": "https://youtu.be/VRjWYDdgfOQ",
+ "capa": "sem capa personalizada: capa: HTTP 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    ",
+ "etapa": "fim"
+}
