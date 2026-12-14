@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-14",
+ "canal": "Hypothetical Hours",
+ "status": "publicado",
+ "at": "2026-12-14T04:35:47+00:00",
+ "title": "What If Earth Orbited a White Dwarf Star?",
+ "topic": "How tidally locked life survives around a cooling white dwarf",
+ "duration": 849.9,
+ "qa_visual": {
+  "ok": false,
+  "problems": [
+   "710.20: cut-off text 'PRESERVES ATMOSPHER'"
+  ]
+ },
+ "words": 1849,
+ "minutos_de_maquina": 28.3,
+ "video_id": "3lOoqQT9fh4",
+ "url": "https://youtu.be/3lOoqQT9fh4",
+ "capa": "sem capa personalizada: capa: HTTP 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    ",
+ "etapa": "fim"
+}
