@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-15",
+ "canal": "Hypothetical Hours",
+ "status": "publicado",
+ "at": "2026-12-15T11:00:15+00:00",
+ "title": "What Happens to Your Body If You Eat Ice Every Day?",
+ "topic": "How daily ice chewing triggers physiological compensations for iron deficiency",
+ "duration": 843.4,
+ "qa_visual": {
+  "ok": false,
+  "problems": [
+   "284.85: incomplete frame layout with missing character and broken background graphics"
+  ]
+ },
+ "words": 1823,
+ "minutos_de_maquina": 45.3,
+ "video_id": "brVfF2i08NY",
+ "url": "https://youtu.be/brVfF2i08NY",
+ "capa": "sem capa personalizada: capa: HTTP 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    ",
+ "etapa": "fim"
+}
