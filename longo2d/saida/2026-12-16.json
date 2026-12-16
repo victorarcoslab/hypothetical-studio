@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-16",
+ "canal": "Hypothetical Hours",
+ "status": "publicado",
+ "at": "2026-12-16T06:48:41+00:00",
+ "title": "What Really Happens If You Swallow Two Magnets?",
+ "topic": "How magnetic dipolar force gradients drive gastrointestinal tissue pressure necrosis",
+ "duration": 826.4,
+ "qa_visual": {
+  "ok": false,
+  "problems": [
+   "72.45: the horseshoe magnet is incorrectly labeled 'NON-FERROUS' instead of the tissue"
+  ]
+ },
+ "words": 1922,
+ "minutos_de_maquina": 41.8,
+ "video_id": "S4rqiRUaSY4",
+ "url": "https://youtu.be/S4rqiRUaSY4",
+ "capa": "sem capa personalizada: capa: HTTP 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    ",
+ "etapa": "fim"
+}
