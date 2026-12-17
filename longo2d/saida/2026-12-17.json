@@ -2,18 +2,18 @@
  "date": "2026-12-17",
  "canal": "Hypothetical Hours",
  "status": "erro",
- "at": "2026-12-17T01:47:55+00:00",
- "title": "What If Earth Orbited a Star That Never Ignited?",
- "topic": "The physics of Earth orbiting a lone brown dwarf",
- "duration": 765.6,
+ "at": "2026-12-17T02:25:48+00:00",
+ "title": "Why Drinking a Gallon of Milk Is Biologically Impossible",
+ "topic": "The biochemistry and mechanical limits of human gastric expansion",
+ "duration": 738.9,
  "qa_visual": {
   "ok": false,
   "problems": [
-   "391.55: empty frame"
+   "138.75: empty frame with missing visual content"
   ]
  },
- "words": 1803,
- "minutos_de_maquina": 36.9,
+ "words": 1534,
+ "minutos_de_maquina": 40.2,
  "etapa": "publicar",
  "erro": "RuntimeError: início do upload: HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'Video Uploads' and limit 'Video Uploads per day' of service 'youtube.googleapis.com' for consumer 'project_number:490055838391'.\",\n    \"errors\": [\n      {\n        \"message\": \"Quota exceeded for quota metric 'Video Uploa"
 }
