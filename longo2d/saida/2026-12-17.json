@@ -2,18 +2,8 @@
  "date": "2026-12-17",
  "canal": "Hypothetical Hours",
  "status": "erro",
- "at": "2026-12-17T03:07:37+00:00",
- "title": "Why a gallon of milk turns to stone in your stomach",
- "topic": "Gastric volume mechanics and casein protein curdling biophysics",
- "duration": 832.5,
- "qa_visual": {
-  "ok": false,
-  "problems": [
-   "426.40: text 'PART 4' contradicts the narration excerpt which does not mention parts"
-  ]
- },
- "words": 1743,
- "minutos_de_maquina": 31.4,
- "etapa": "publicar",
- "erro": "RuntimeError: início do upload: HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'Video Uploads' and limit 'Video Uploads per day' of service 'youtube.googleapis.com' for consumer 'project_number:490055838391'.\",\n    \"errors\": [\n      {\n        \"message\": \"Quota exceeded for quota metric 'Video Uploa"
+ "at": "2026-12-17T03:40:31+00:00",
+ "etapa": "roteiro",
+ "erro": "RuntimeError: roteiro com 1199 palavras, fora de 1400-1836",
+ "minutos_de_maquina": 0.4
 }
