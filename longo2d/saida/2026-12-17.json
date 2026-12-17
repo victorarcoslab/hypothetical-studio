@@ -2,18 +2,18 @@
  "date": "2026-12-17",
  "canal": "Hypothetical Hours",
  "status": "erro",
- "at": "2026-12-17T01:00:59+00:00",
- "title": "What If a Neutron Star Orbited Our Sun?",
- "topic": "Life on a planet orbiting a star-consuming neutron star",
- "duration": 794.3,
+ "at": "2026-12-17T01:47:55+00:00",
+ "title": "What If Earth Orbited a Star That Never Ignited?",
+ "topic": "The physics of Earth orbiting a lone brown dwarf",
+ "duration": 765.6,
  "qa_visual": {
   "ok": false,
   "problems": [
-   "467.65: overlapping subtitle text"
+   "391.55: empty frame"
   ]
  },
- "words": 1810,
- "minutos_de_maquina": 45.7,
+ "words": 1803,
+ "minutos_de_maquina": 36.9,
  "etapa": "publicar",
  "erro": "RuntimeError: início do upload: HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'Video Uploads' and limit 'Video Uploads per day' of service 'youtube.googleapis.com' for consumer 'project_number:490055838391'.\",\n    \"errors\": [\n      {\n        \"message\": \"Quota exceeded for quota metric 'Video Uploa"
 }
