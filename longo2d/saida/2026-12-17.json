@@ -1,9 +1,19 @@
 {
  "date": "2026-12-17",
  "canal": "Hypothetical Hours",
- "status": "erro",
- "at": "2026-12-17T03:40:31+00:00",
- "etapa": "roteiro",
- "erro": "RuntimeError: roteiro com 1199 palavras, fora de 1400-1836",
- "minutos_de_maquina": 0.4
+ "status": "publicado",
+ "at": "2026-12-17T18:38:47+00:00",
+ "title": "The Biology of Why You Can't Drink a Gallon of Milk",
+ "topic": "Gastric volume limits, acid coagulation, and human stretch reflexes",
+ "duration": 827.5,
+ "qa_visual": {
+  "ok": true,
+  "problems": []
+ },
+ "words": 1818,
+ "minutos_de_maquina": 51.0,
+ "video_id": "NHbgurMXGh4",
+ "url": "https://youtu.be/NHbgurMXGh4",
+ "capa": "sem capa personalizada: capa: HTTP 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    ",
+ "etapa": "fim"
 }
